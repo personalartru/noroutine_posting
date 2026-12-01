@@ -14,6 +14,7 @@ import sys
 import requests
 
 from max_poster import upload_image
+from footer import append_max_cta
 
 API = "https://platform-api2.max.ru"
 TOKEN = os.environ["MAX_BOT_TOKEN"]
@@ -160,7 +161,7 @@ def make_card(title):
 
 
 def publish(post):
-    body = {"text": post["text"], "format": "html", "notify": True}
+    body = {"text": append_max_cta(post["text"]), "format": "html", "notify": True}
     if post.get("image"):
         media_token = upload_image(TOKEN, make_card("No ! Routine"))
         body["attachments"] = [{"type": "image", "payload": {"token": media_token}}]

@@ -1,5 +1,6 @@
 import os
 import requests
+from footer import append_max_cta
 
 MAX_API = os.environ.get("MAX_API_BASE", "https://platform-api2.max.ru")
 
@@ -73,7 +74,7 @@ def publish_to_max(text, image_path=None, token=None, chat_id=None):
         return None
 
     chat_id = resolve_chat_id(token, chat_id)
-    body = {"text": text, "format": "html", "notify": True}
+    body = {"text": append_max_cta(text), "format": "html", "notify": True}
 
     if image_path:
         try:
