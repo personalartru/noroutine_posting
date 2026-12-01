@@ -485,7 +485,7 @@
 
         async function loadMAXStats() {
             try {
-                const res = await fetch('max_channel_stats.json');
+                const res = await fetch(`https://raw.githubusercontent.com/personalartru/noroutine_growth/main/max_channel_stats.json?t=${Date.now()}`);
                 if (res.ok) {
                     maxStats = await res.json();
                     updateStatsWidget();
